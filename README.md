@@ -7,33 +7,53 @@
 
 A real-time natural event tracking application with a dashboard, that visualizes satellite data from NASA's EONET (Earth Observatory Natural Event Tracker) API.
 
-## 🚀 How to Run the Project
+## 🚀 How to Get the NASA Incident Dashboard Running on Your Local Machine
 
-This project requires Node.js (v18.x or higher).
+Follow these steps:
 
-1. **Install Dependencies:**
+## 1. Prerequisites
+Ensure you have the following installed:
+- **Node.js:** v18.x or higher (Verify with `node -v`)
+- **npm:** Comes with Node.js
+- **Git:** Optional, but recommended for cloning
 
+## 2. Obtain the Source Code
+You can get the code in two ways:
+
+### Option A: Clone via Git
+Open your terminal and run:
 ```bash
+git clone https://github.com/EleniCharitou/nasa-tracker.git
+```
+
+### Option B: Download ZIP
+Click the green "Code" button at the top of this GitHub page and select "Download ZIP". Once downloaded, extract the contents to a folder.
+
+## 3. Navigate & Install
+Open your terminal or command prompt and move into the project directory. This is a vital step, you must be inside the folder where the `package.json` file lives.
+```bash
+# Move into the project folder
+cd nasa-tracker
+
+# Install all necessary libraries
 npm install
 ```
 
-2. **Run in Development Mode:**
-
+## 4. Launch the Application
+Start the development server:
 ```bash
 npm run dev
 ```
 
-3. **Build for Production:**
+## 5. Access the Dashboard
+Once the terminal displays the local URL, open your browser and go to:
+[http://localhost:3000](http://localhost:3000)
 
-```bash
-npm run build
-```
+# 🛠 Troubleshooting Common Issues
+- **NASA API Latency:** If you see a loading spinner or a "Busy" message on first load, wait for the built-in Retry Logic to kick in. NASA's EONET servers can be slow during peak hours.
+- **Missing 'node_modules':** If you get an error saying "nuxt not found," ensure you ran `npm install` inside the correct folder.
 
----
-
-Start the development server on `http://localhost:3000`
-
-## Architecture & Decisions/trade-offs
+# Architecture & Decisions/trade-offs
 
 ### 1. State-Driven UI
 
@@ -74,13 +94,13 @@ Due to frequent 503 Service Unavailable errors from NASA's servers (especially d
 - Used Composables (`app/composables/useFormatters.ts`) for utility functions like date formatting and text truncation to keep components clean.
 - Implemented basic accessibility standards such as keyboard navigation, semantic markup, and screen reader support for broader usability.
 
-## Known Limitations
+# Known Limitations
 
 - **Data Consistency:** The NASA EONET API is used with a limit=250 parameter to fetch only the most recent incidents. Because this is a "moving window" of data, an incident you clicked yesterday might be replaced by a newer one today. If an older incident is no longer in the current 250-item list, the Analytics panel will show it as an 'Unknown Incident' since its metadata is no longer available in the current fetch
 - **Pagination:** Currently renders all events at once; implementing pagination or virtual scrolling is recommended for larger datasets to maintain performance.
 - **Clustering:** High-density markers (e.g., wildfire clusters) may overlap on mobile devices, so marker clustering is suggested as future enhancement.
 
-## 📊 Analytics Implementation
+# 📊 Analytics Implementation
 
 The "Top 5 clicked incidents" feature tracks user interest levels:
 
